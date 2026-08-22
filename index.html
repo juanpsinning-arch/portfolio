@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juan Pablo Sinning</title>
+<meta name="description" content="Desarrollo web y apps móviles: catálogos, landings y apps a medida — con checkout y su propia app de administración.">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Juan Pablo Sinning — Desarrollo web y apps móviles">
+<meta property="og:description" content="Catálogos, landings y apps a medida — con checkout y su propia app de administración. Caso real: Santoria.">
+<meta property="og:image" content="https://juanpsinning-arch.github.io/portfolio/og-image.png">
+<meta property="og:url" content="https://juanpsinning-arch.github.io/portfolio/">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Juan Pablo Sinning — Desarrollo web y apps móviles">
+<meta name="twitter:description" content="Catálogos, landings y apps a medida — con checkout y su propia app de administración.">
+<meta name="twitter:image" content="https://juanpsinning-arch.github.io/portfolio/og-image.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* counter (page ground) — swaps with theme */
+    --counter: #E7E3D6;
+    --counter-ink: #221F1A;
+    --counter-ink-soft: #5C5748;
+    --counter-line: #CFC9B6;
+
+    /* paper (ticket surface) — fixed, paper doesn't change with the lights */
+    --paper: #FBF8EF;
+    --paper-ink: #211F1A;
+    --paper-ink-soft: #5B5748;
+    --paper-line: #C9C2A8;
+
+    /* brand accents — swap brightness with theme */
+    --accent: #9C6E15;
+    --accent-ink: #FBF8EF;
+    --accent-2: #2B6C63;
+
+    --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --mono: 'IBM Plex Mono', 'SF Mono', Consolas, monospace;
+    --shadow: 0 10px 26px -14px rgba(20,16,8,0.35), 0 2px 6px rgba(20,16,8,0.12);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --counter: #14181A;
+      --counter-ink: #ECE9DE;
+      --counter-ink-soft: #A9AFA6;
+      --counter-line: #2C3335;
+      --accent: #D8AC4B;
+      --accent-ink: #14181A;
+      --accent-2: #5FA79A;
+      --shadow: 0 14px 34px -14px rgba(0,0,0,0.55), 0 2px 6px rgba(0,0,0,0.3);
+    }
+  }
+  :root[data-theme="dark"] {
+    --counter: #14181A;
+    --counter-ink: #ECE9DE;
+    --counter-ink-soft: #A9AFA6;
+    --counter-line: #2C3335;
+    --accent: #D8AC4B;
+    --accent-ink: #14181A;
+    --accent-2: #5FA79A;
+    --shadow: 0 14px 34px -14px rgba(0,0,0,0.55), 0 2px 6px rgba(0,0,0,0.3);
+  }
+
+  * { box-sizing: border-box; }
+  @media (prefers-reduced-motion: reduce) { *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; } }
+
+  body {
+    margin: 0;
+    background: var(--counter);
+    color: var(--counter-ink);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(circle at 1px 1px, var(--counter-line) 1px, transparent 0);
+    background-size: 26px 26px;
+    background-attachment: fixed;
+  }
+
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 3px; }
+
+  .wrap { max-width: 640px; margin: 0 auto; padding: clamp(28px,6vw,64px) 18px 80px; display:flex; flex-direction:column; gap: 34px; }
+
+  /* ---- ticket component ---- */
+  .ticket {
+    position: relative;
+    background: var(--paper);
+    color: var(--paper-ink);
+    border-radius: 3px;
+    box-shadow: var(--shadow);
+    padding: 30px clamp(20px,5vw,38px) 32px;
+  }
+  .ticket::before, .ticket::after {
+    content: "";
+    position: absolute; left: 8px; right: 8px; height: 13px;
+    background-image: radial-gradient(circle at 6.5px 6.5px, var(--counter) 5px, transparent 5.4px);
+    background-size: 13px 13px;
+    background-repeat: repeat-x;
+    pointer-events: none;
+  }
+  .ticket::before { top: -6px; }
+  .ticket::after  { bottom: -6px; }
+  .ticket:nth-of-type(odd)  { transform: rotate(-0.35deg); }
+  .ticket:nth-of-type(even) { transform: rotate(0.35deg); }
+
+  .t-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 16px;
+  }
+  .t-label::after { content:""; flex:1; height:1px; background: repeating-linear-gradient(90deg, var(--paper-line) 0 5px, transparent 5px 9px); }
+
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0; text-wrap: balance; }
+
+  /* ---- hero ticket ---- */
+  .hero {
+    animation: print-in 0.6s cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes print-in { from { opacity:0; transform: translateY(-18px) rotate(-0.35deg);} to { opacity:1; transform: translateY(0) rotate(-0.35deg);} }
+  .hero h1 { font-size: clamp(2rem, 6vw, 2.6rem); line-height: 1.05; }
+  .hero .role {
+    font-family: var(--mono); font-size: 13.5px; color: var(--accent-2);
+    margin-top: 10px; letter-spacing: 0.01em;
+  }
+  .hero p.pitch { max-width: 46ch; margin: 16px 0 0; color: var(--paper-ink-soft); font-size: 15.5px; }
+
+  .cta-row { display:flex; flex-wrap:wrap; gap: 10px; margin-top: 24px; }
+  .btn {
+    font-family: var(--mono); font-size: 13px; text-decoration:none;
+    padding: 11px 18px; border-radius: 4px; border: 1.5px solid transparent;
+    display:inline-flex; align-items:center; gap: 8px;
+    transition: transform .12s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); }
+  .btn.secondary { border-color: var(--paper-ink); color: var(--paper-ink); }
+
+  /* ---- case study ---- */
+  .kv { display:flex; gap: 14px; padding: 12px 0; border-bottom: 1px dashed var(--paper-line); font-size: 14.5px; }
+  .kv:last-of-type { border-bottom: none; }
+  .kv b { font-family: var(--mono); font-size: 10.5px; text-transform:uppercase; letter-spacing:.06em; color: var(--accent-2); min-width: 7.5em; flex-shrink:0; padding-top:2px; }
+  .kv span { color: var(--paper-ink-soft); }
+
+  .todo {
+    border: 1.5px dashed var(--accent);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    color: var(--paper-ink-soft);
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+  }
+  .todo b { color: var(--accent); font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; }
+
+  .case-link {
+    display:inline-flex; align-items:center; gap:6px; margin-top:18px;
+    font-family: var(--mono); font-size: 13.5px; font-weight:600;
+    color: var(--accent-2); text-decoration: underline; text-underline-offset: 3px;
+  }
+
+  .stamp {
+    position:absolute; top: 26px; right: clamp(16px,4vw,32px);
+    font-family: var(--mono); font-size: 11px; letter-spacing: .05em;
+    color: var(--accent-2); border: 1.5px solid var(--accent-2);
+    border-radius: 999px; padding: 4px 11px; transform: rotate(6deg);
+    opacity: 0.85;
+  }
+
+  /* ---- services / receipt lines ---- */
+  .line-item { display:flex; align-items:baseline; gap:8px; padding:12px 0; border-bottom: 1px dashed var(--paper-line); }
+  .line-item:last-of-type { border-bottom:none; }
+  .line-item .name { font-size: 14.5px; }
+  .line-item .name small { display:block; font-size:12.5px; color:var(--paper-ink-soft); margin-top:2px; font-family: var(--sans);}
+  .dots { flex:1; border-bottom: 1.5px dotted var(--paper-line); margin-bottom: 5px; min-width: 16px; }
+  .line-item .price { font-family: var(--mono); font-size: 13.5px; color: var(--accent); white-space:nowrap; font-variant-numeric: tabular-nums; }
+  .price-note { font-size: 12px; color: var(--paper-ink-soft); margin-top: 14px; }
+
+  /* ---- process steps ---- */
+  .steps { display:flex; flex-direction:column; gap: 4px; }
+  .step { display:flex; gap: 14px; padding: 12px 0; }
+  .step .sn { font-family: var(--serif); font-size: 1.3rem; color: var(--accent); min-width: 1.4em; }
+  .step h3 { font-size: 1rem; margin-bottom: 3px; }
+  .step p { margin: 0; font-size: 13.5px; color: var(--paper-ink-soft); max-width: 40ch; }
+
+  /* ---- about ---- */
+  .about p { font-size: 15px; color: var(--paper-ink-soft); max-width: 52ch; }
+  .about strong { color: var(--paper-ink); }
+
+  /* ---- contact / total ---- */
+  .total-row { display:flex; justify-content:space-between; align-items:baseline; padding: 14px 0; border-top: 2px solid var(--paper-ink); margin-top: 10px; }
+  .total-row .tl { font-family: var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color: var(--paper-ink-soft); }
+  .total-row .tv { font-family: var(--serif); font-size: 1.3rem; font-weight:600; }
+
+  footer {
+    text-align:center; font-family: var(--mono); font-size: 12px;
+    color: var(--counter-ink-soft); padding-top: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="ticket hero">
+    <div class="t-label">Nº 001 · Frontend &amp; Web</div>
+    <h1>Juan Pablo Sinning</h1>
+    <div class="role">Desarrollo web y apps móviles</div>
+    <p class="pitch">Construyo sitios, catálogos y aplicaciones a medida para negocios y marcas — desde landings de conversión hasta soluciones completas con checkout y su propia app de administración.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://wa.me/573008599730?text=Hola%20Juan%20Pablo%2C%20vi%20tu%20portafolio" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      <a class="btn secondary" href="mailto:sinningj44@gmail.com">Enviar un email</a>
+    </div>
+  </section>
+
+  <section class="ticket">
+    <span class="stamp">Caso real</span>
+    <div class="t-label">Caso 01</div>
+    <h2 style="font-size:1.35rem;">Santoria — catálogo con checkout por WhatsApp</h2>
+    <div style="margin-top:16px;">
+      <div class="kv"><b>Problema</b><span>La marca vendía suplementos, fajas y fibras por redes sociales sin catálogo ni carrito — todo dependía de mensajes sueltos por WhatsApp.</span></div>
+      <div class="kv"><b>Catálogo</b><span>Mobile-first con carrito y totales, checkout que arma el pedido directo en WhatsApp (sin pasarela de pago) y formulario de envío.</span></div>
+      <div class="kv"><b>Admin</b><span>App Android para el dueño del negocio (Capacitor + Supabase): gestiona los pedidos por estado — pendiente, confirmado, enviado, cancelado — y el catálogo completo: alta, edición, fotos y precios de productos.</span></div>
+      <div class="kv"><b>Resultado</b><span>El catálogo recibe un promedio de 30 clientes al día — tráfico real y recurrente, sin depender de otras plataformas.</span></div>
+    </div>
+    <a class="case-link" href="https://juanpsinning-arch.github.io/santoria-app/" target="_blank" rel="noopener">Ver Santoria en vivo ↗</a>
+  </section>
+
+  <section class="ticket">
+    <div class="t-label">Servicios</div>
+    <div class="line-item">
+      <span class="name">Catálogo / mini-tienda a medida<small>Checkout por WhatsApp, formulario o pasarela de pago</small></span>
+      <span class="dots"></span>
+      <span class="price">Desde $350</span>
+    </div>
+    <div class="line-item">
+      <span class="name">Landing page de marca<small>Sitio de una página, responsivo</small></span>
+      <span class="dots"></span>
+      <span class="price">Desde $180</span>
+    </div>
+    <div class="line-item">
+      <span class="name">App de administración móvil<small>Android nativa (Capacitor) conectada a base de datos real (Supabase)</small></span>
+      <span class="dots"></span>
+      <span class="price">Desde $400</span>
+    </div>
+    <div class="line-item">
+      <span class="name">Mantenimiento mensual<small>Cambios, mejoras y soporte continuo</small></span>
+      <span class="dots"></span>
+      <span class="price">Desde $80/mes</span>
+    </div>
+    <p class="price-note">Precios en USD, orientativos — el valor final depende del alcance de cada proyecto.</p>
+  </section>
+
+  <section class="ticket">
+    <div class="t-label">Cómo trabajo</div>
+    <div class="steps">
+      <div class="step"><span class="sn">01</span><div><h3>Diagnóstico</h3><p>Entiendo tu negocio, cómo vendes hoy y dónde se pierde la venta.</p></div></div>
+      <div class="step"><span class="sn">02</span><div><h3>Propuesta</h3><p>Alcance y precio claros antes de empezar, sin sorpresas a mitad de camino.</p></div></div>
+      <div class="step"><span class="sn">03</span><div><h3>Desarrollo</h3><p>Construyo por partes y te muestro avances reales, no solo maquetas.</p></div></div>
+      <div class="step"><span class="sn">04</span><div><h3>Entrega y soporte</h3><p>Te dejo el sitio funcionando, publicado, y disponible para ajustes.</p></div></div>
+    </div>
+  </section>
+
+  <section class="ticket about">
+    <div class="t-label">Sobre mí</div>
+    <p><strong>Soy Juan Pablo Sinning</strong>, desarrollador frontend enfocado en ayudar a negocios grandes y pequeños a tener presencia digital que realmente funcione. Disfruto tanto el código como resolver el problema real de un negocio — Santoria nació así: encontrar la forma más simple de vender fajas y suplementos sin fricción desde WhatsApp.</p>
+  </section>
+
+  <section class="ticket">
+    <div class="t-label">Contacto</div>
+    <p style="max-width:46ch; color:var(--paper-ink-soft); font-size:15px;">¿Tu negocio vende por redes sin un catálogo claro? Cuéntame qué necesitas y lo vemos.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://wa.me/573008599730?text=Hola%20Juan%20Pablo%2C%20vi%20tu%20portafolio" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      <a class="btn secondary" href="mailto:sinningj44@gmail.com">Enviar un email</a>
+    </div>
+    <div class="total-row">
+      <span class="tl">Total</span>
+      <span class="tv">Tu próximo proyecto</span>
+    </div>
+  </section>
+
+  <footer>Juan Pablo Sinning — actualizado <span id="lastUpdated"></span></footer>
+</div>
+<script>
+  document.getElementById('lastUpdated').textContent = new Date().toLocaleDateString('es-CO', { day:'numeric', month:'short', year:'numeric' });
+</script>
+</body>
+</html>
