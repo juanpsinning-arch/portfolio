@@ -1,0 +1,1 @@
+{"name": "Una historia de amor", "short_name": "Historia de amor", "lang": "es", "start_url": "./", "display": "standalone", "background_color": "#22404a", "theme_color": "#22404a", "icons": [{"src": "icono.png", "sizes": "512x512", "type": "image/png"}]}
